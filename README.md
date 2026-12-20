@@ -188,7 +188,7 @@
 
 **Що в файлі:** доступність станцій метро для людей з інвалідністю (ADA). Один рядок — одна платформа (`gtfs_stop_id`), 496 рядків. `ada`: 0 — недоступна, 1 — повністю доступна, 2 — частково; `ada_northbound` / `ada_southbound` — чи є доступ у кожному напрямку; `ada_notes` — пояснення для часткової доступності.
 
-**Результат:** `clean_subway_accessibility(df)` повертає 496 платформ з додатковими колонками `ada_status` (`full` / `partial` / `none`), `is_fully_accessible`, `has_accessible_direction`. `station_accessibility(access_clean, subway_raw)` зводить доступність до рівня станції (`station_id`), щоб приєднати її до очищених станцій метро: 164 станції повністю доступні, 8 частково, 321 недоступні.
+**Результат:** `clean_subway_accessibility(df)` повертає 496 платформ з додатковими колонками `ada_status` (`full` / `partial` / `none`), `is_fully_accessible`, `has_accessible_direction`. `station_accessibility(access_clean, subway_raw)` зводить доступність до рівня станції (`station_id`), щоб приєднати її до очищених станцій метро: 164 станції повністю доступні, 8 частково, 321 недоступні. `filter_stations_by_accessibility(subway_raw, access_clean, statuses=["full"])` повертає сирий `subway_stations.csv` лише з доступними станціями (колонки не змінюються, платформи станції лишаються разом), тож його можна передати в `clean_subway()`: виходить 164 станції, з `["full", "partial"]` — 172.
 
 | | Платформи | Станції |
 |---|---|---|

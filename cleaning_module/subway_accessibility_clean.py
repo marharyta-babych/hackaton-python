@@ -10,6 +10,10 @@
     access_clean = clean_subway_accessibility(subway_accessibility)        # один рядок на платформу (gtfs_stop_id)
     by_station = station_accessibility(access_clean, subway_raw)           # один рядок на станцію (station_id)
     stations = clean_subway(subway_raw).merge(by_station, on="station_id", how="left")
+
+    # Лише доступні станції у форматі сирого subway_stations.csv (далі можна чистити як звичайно):
+    accessible_raw = filter_stations_by_accessibility(subway_raw, access_clean)             # за замовчуванням — 'full'
+    accessible = clean_subway(accessible_raw)
 """
 import numpy as np
 import pandas as pd
@@ -25,6 +29,8 @@ PARAMS = {
     "ada_codes": {0: "none", 1: "full", 2: "partial"},
     # Ключ станції в subway_stations.csv (кілька платформ однієї станції мають один station_id)
     "station_key": "station_id",
+    # Які статуси станції вважати доступними за замовчуванням (м'якший сценарій — ["full", "partial"])
+    "accessible_statuses": ["full"],
 }
 
 
@@ -136,3 +142,22 @@ def station_accessibility(access_clean, stations_raw):
     ).astype("string")
 
     return out
+
+
+def filter_stations_by_accessibility(stations_raw, access_clean, statuses=None):
+    """Сирий subway_stations.csv, у якому лишилися тільки станції з потрібним статусом доступності.
+
+    Колонки й значення сирої таблиці не змінюються — лише відкидаються рядки, тож результат можна
+    передати в clean_subway() так само, як повний файл. Фільтр — за статусом СТАНЦІЇ (station_id),
+    а не окремої платформи: усі платформи доступної станції лишаються разом.
+    statuses — список з 'full' / 'partial' / 'none'; за замовчуванням PARAMS["accessible_statuses"].
+    """
+    statuses = PARAMS["accessible_statuses"] if statuses is None else list(statuses)
+    unknown = set(statuses) - set(PARAMS["ada_codes"].values())
+    if unknown:
+        raise ValueError(f"Невідомі статуси доступності: {sorted(unknown)}")
+
+    by_station = station_accessibility(access_clean, stations_raw)
+    keep = by_station.loc[by_station["ada_status"].isin(statuses), PARAMS["station_key"]]
+
+    return stations_raw[stations_raw[PARAMS["station_key"]].isin(keep)].reset_index(drop=True)
