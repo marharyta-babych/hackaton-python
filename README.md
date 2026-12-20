@@ -168,7 +168,6 @@
 | невалідних/нульових записів (`99999`, `population = 0`) | 1 | 0 |
 | повторів `zipcode` | 0 | 0 |
 | районів: Queens / Brooklyn | 59 / 38 | 55 / 37 |
-```[cite: 2]
 
 ### subway_accessibility.csv
 
