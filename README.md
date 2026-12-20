@@ -80,7 +80,7 @@
 
 ### restaurants.csv
 
-**Ноутбук:** [source/01_cleaning_Babych_restaurants.ipynb](source/01_cleaning_Babych_restaurants.ipynb)  
+**Ноутбук:** source/01_cleaning_Babych_restaurants.ipynb 
 **Автор:** Marharyta Babych
 
 #### Очищення даних
